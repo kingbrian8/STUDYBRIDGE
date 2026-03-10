@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
-import { Menu, X, BookOpen, User } from "lucide-react";
+import { Menu, X, User } from "lucide-react";
 
 const navigation = [
     { name: "Home", href: "/" },
@@ -18,25 +19,31 @@ export default function Navbar() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     return (
-        <nav className="fixed top-0 z-50 w-full border-b border-white/10 bg-slate-950/50 backdrop-blur-md">
+        <nav className="fixed top-0 z-50 w-full border-b border-white/5 bg-background/80 backdrop-blur-xl">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="flex h-16 items-center justify-between">
+                <div className="flex h-20 items-center justify-between">
                     <div className="flex items-center">
                         <Link href="/" className="flex items-center gap-2 group">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 transition-transform group-hover:scale-110">
-                                <BookOpen className="h-5 w-5 text-white" />
+                            <div className="relative h-12 w-auto min-w-[150px]">
+                                <Image
+                                    src="/logo.png"
+                                    alt="StudyBridge"
+                                    width={180}
+                                    height={50}
+                                    className="object-contain"
+                                    priority
+                                />
                             </div>
-                            <span className="text-xl font-bold tracking-tight text-white">StudyBridge</span>
                         </Link>
                     </div>
 
                     <div className="hidden md:block">
-                        <div className="ml-10 flex items-baseline space-x-4">
+                        <div className="ml-10 flex items-baseline space-x-6">
                             {navigation.map((item) => (
                                 <Link
                                     key={item.name}
                                     href={item.href}
-                                    className="rounded-md px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+                                    className="text-sm font-medium text-slate-300 transition-colors hover:text-primary-cyan"
                                 >
                                     {item.name}
                                 </Link>
@@ -47,12 +54,12 @@ export default function Navbar() {
                     <div className="hidden md:flex items-center gap-4">
                         <Link
                             href="/dashboard"
-                            className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm font-medium text-white transition-all hover:bg-white/10"
+                            className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white transition-all hover:bg-white/10"
                         >
-                            <User className="h-4 w-4" />
+                            <User className="h-4 w-4 text-primary-cyan" />
                             Dashboard
                         </Link>
-                        <button className="rounded-full bg-blue-600 px-6 py-1.5 text-sm font-semibold text-white transition-all hover:bg-blue-500 hover:shadow-[0_0_20px_rgba(59,130,246,0.5)]">
+                        <button className="btn-primary rounded-full px-6 py-2 text-sm font-bold shadow-neon-cyan transition-all">
                             Start Studying
                         </button>
                     </div>

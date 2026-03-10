@@ -9,12 +9,24 @@ const config: Config = {
     theme: {
         extend: {
             colors: {
-                primary: "#3b82f6",
-                secondary: "#10b981",
-                accent: "#f59e0b",
-                background: "#0f172a",
+                primary: {
+                    cyan: "#00d2ff",
+                    orange: "#ff8c00",
+                },
+                accent: {
+                    lime: "#b3ff00",
+                },
+                background: "#05080f",
                 foreground: "#f8fafc",
             },
+            backgroundImage: {
+                'brand-gradient': "linear-gradient(135deg, #00d2ff, #ff8c00)",
+                'neon-gradient': "linear-gradient(135deg, #00d2ff, #ff8c00, #b3ff00)",
+            },
+            boxShadow: {
+                'neon-cyan': "0 0 20px rgba(0, 210, 255, 0.3)",
+                'neon-orange': "0 0 20px rgba(255, 140, 0, 0.3)",
+            }
         },
     },
     plugins: [],
