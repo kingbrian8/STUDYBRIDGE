@@ -15,13 +15,17 @@ const config: Config = {
                 },
                 accent: {
                     lime: "#b3ff00",
+                    purple: "#bf00ff",
+                    pink: "#ff00ff",
+                    red: "#ff003c",
                 },
                 background: "#05080f",
                 foreground: "#f8fafc",
             },
             backgroundImage: {
-                'brand-gradient': "linear-gradient(135deg, #00d2ff, #ff8c00)",
-                'neon-gradient': "linear-gradient(135deg, #00d2ff, #ff8c00, #b3ff00)",
+                'brand-gradient': "linear-gradient(135deg, #00d2ff, #bf00ff, #ff8c00)",
+                'neon-gradient': "linear-gradient(135deg, #00d2ff, #bf00ff, #ff00ff, #ff003c, #ff8c00, #b3ff00)",
+                'sunset-gradient': "linear-gradient(135deg, #ff003c, #ff00ff, #bf00ff)",
             },
             boxShadow: {
                 'neon-cyan': "0 0 20px rgba(0, 210, 255, 0.3)",

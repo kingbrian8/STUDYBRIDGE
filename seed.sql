@@ -15,8 +15,9 @@ INSERT INTO subjects (name, slug, icon_name, color_class, description) VALUES
 ('Life Sciences', 'life-sciences', 'Dna', 'bg-accent-lime', 'Study materials & quizzes'),
 ('Accounting', 'accounting', 'BadgeDollarSign', 'bg-amber-500', 'Study materials & quizzes'),
 ('Geography', 'geography', 'Globe2', 'bg-cyan-500', 'Study materials & quizzes'),
-('Business Studies', 'business-studies', 'Briefcase', 'bg-rose-500', 'Study materials & quizzes'),
-('English', 'english', 'Languages', 'bg-teal-500', 'Study materials & quizzes')
+('Business Studies', 'business-studies', 'Briefcase', 'bg-accent-pink', 'Study materials & quizzes'),
+('English', 'english', 'Languages', 'bg-accent-purple', 'Study materials & quizzes'),
+('Social Sciences', 'social-sciences', 'History', 'bg-accent-red', 'Study materials & quizzes')
 ON CONFLICT (slug) DO NOTHING;
 
 -- Link Grades to Subjects (Example: Math is in all FET grades)
