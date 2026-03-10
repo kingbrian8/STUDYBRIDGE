@@ -24,13 +24,12 @@ export default function Navbar() {
                 <div className="flex h-20 items-center justify-between">
                     <div className="flex items-center">
                         <Link href="/" className="flex items-center gap-2 group">
-                            <div className="relative h-12 w-auto min-w-[150px]">
+                            <div className="relative h-14 w-[160px]">
                                 <Image
                                     src="/logo.png"
                                     alt="StudyBridge"
-                                    width={180}
-                                    height={50}
-                                    className="object-contain"
+                                    fill
+                                    className="object-contain object-left"
                                     priority
                                 />
                             </div>
@@ -53,15 +52,15 @@ export default function Navbar() {
 
                     <div className="hidden md:flex items-center gap-4">
                         <Link
-                            href="/dashboard"
+                            href="/login"
                             className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white transition-all hover:bg-white/10"
                         >
                             <User className="h-4 w-4 text-primary-cyan" />
                             Dashboard
                         </Link>
-                        <button className="btn-primary rounded-full px-6 py-2 text-sm font-bold shadow-neon-cyan transition-all">
+                        <Link href="/signup" className="btn-primary rounded-full px-6 py-2 text-sm font-bold shadow-neon-cyan transition-all text-center">
                             Start Studying
-                        </button>
+                        </Link>
                     </div>
 
                     <div className="-mr-2 flex md:hidden">

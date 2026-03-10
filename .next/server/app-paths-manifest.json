@@ -1,4 +1,15 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
-  "/page": "app/page.js"
+  "/about/page": "app/about/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/grades/page": "app/grades/page.js",
+  "/grades/[slug]/page": "app/grades/[slug]/page.js",
+  "/login/page": "app/login/page.js",
+  "/page": "app/page.js",
+  "/past-papers/page": "app/past-papers/page.js",
+  "/quizzes/page": "app/quizzes/page.js",
+  "/resources/page": "app/resources/page.js",
+  "/signup/page": "app/signup/page.js",
+  "/subjects/[slug]/page": "app/subjects/[slug]/page.js",
+  "/subjects/page": "app/subjects/page.js"
 }

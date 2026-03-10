@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { FileText, Lightbulb, Zap, CheckCircle2, Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { getIcon } from "@/lib/utils/icons";
+import { demoResources } from "@/lib/utils/demo-data";
 
 interface Resource {
     title: string;
@@ -30,10 +31,12 @@ export default function ResourcesSection() {
                 if (error) throw error;
                 if (data) {
                     setResources(data as Resource[]);
+                } else {
+                    setResources(demoResources);
                 }
             } catch (err: any) {
                 console.error("Error fetching resources:", err);
-                setError(err.message);
+                setResources(demoResources);
             } finally {
                 setLoading(false);
             }
@@ -79,10 +82,6 @@ export default function ResourcesSection() {
                         {loading ? (
                             <div className="flex justify-center items-center py-12">
                                 <Loader2 className="h-8 w-8 text-primary-cyan animate-spin" />
-                            </div>
-                        ) : error ? (
-                            <div className="text-center py-12">
-                                <p className="text-rose-500 font-bold mb-4">Failed to load resources: {error}</p>
                             </div>
                         ) : (
                             resources.map((resource) => {

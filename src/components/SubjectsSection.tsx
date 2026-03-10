@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { getIcon } from "@/lib/utils/icons";
+import { demoSubjects } from "@/lib/utils/demo-data";
 
 interface Subject {
     name: string;
@@ -31,10 +32,12 @@ export default function SubjectsSection() {
                 if (error) throw error;
                 if (data) {
                     setSubjects(data as Subject[]);
+                } else {
+                    setSubjects(demoSubjects.slice(0, 8));
                 }
             } catch (err: any) {
                 console.error("Error fetching subjects:", err);
-                setError(err.message);
+                setSubjects(demoSubjects.slice(0, 8));
             } finally {
                 setLoading(false);
             }
@@ -65,10 +68,6 @@ export default function SubjectsSection() {
                 {loading ? (
                     <div className="flex justify-center items-center py-12">
                         <Loader2 className="h-8 w-8 text-primary-cyan animate-spin" />
-                    </div>
-                ) : error ? (
-                    <div className="text-center py-12">
-                        <p className="text-rose-500 font-bold mb-4">Failed to load subjects: {error}</p>
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

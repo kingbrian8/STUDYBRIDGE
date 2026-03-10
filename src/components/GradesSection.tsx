@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { GraduationCap, ChevronRight, Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { demoGrades } from "@/lib/utils/demo-data";
 
 interface Grade {
     level: string;
@@ -32,10 +33,13 @@ export default function GradesSection() {
                         desc: g.description || "",
                         slug: g.slug
                     })));
+                } else {
+                    // Fallback to demo data if no data returned
+                    setGrades(demoGrades);
                 }
             } catch (err: any) {
                 console.error("Error fetching grades:", err);
-                setError(err.message);
+                setGrades(demoGrades); // Fallback on error
             } finally {
                 setLoading(false);
             }
@@ -57,16 +61,6 @@ export default function GradesSection() {
                 {loading ? (
                     <div className="flex justify-center items-center py-12">
                         <Loader2 className="h-8 w-8 text-primary-cyan animate-spin" />
-                    </div>
-                ) : error ? (
-                    <div className="text-center py-12">
-                        <p className="text-rose-500 font-bold mb-4">Failed to load grades: {error}</p>
-                        <button 
-                            onClick={() => window.location.reload()}
-                            className="text-primary-cyan hover:underline font-bold"
-                        >
-                            Try again
-                        </button>
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">

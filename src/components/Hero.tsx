@@ -30,10 +30,10 @@ export default function Hero() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
-                    <button className="btn-primary w-full sm:w-auto flex items-center justify-center gap-2 rounded-full px-10 py-5 text-lg font-bold shadow-neon-cyan group">
+                    <Link href="/signup" className="btn-primary w-full sm:w-auto flex items-center justify-center gap-2 rounded-full px-10 py-5 text-lg font-bold shadow-neon-cyan group">
                         Start Learning
                         <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-                    </button>
+                    </Link>
 
                     <Link
                         href="/past-papers"
