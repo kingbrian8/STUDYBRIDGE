@@ -49,3 +49,21 @@ CREATE POLICY "Allow public read access on grades" ON grades FOR SELECT USING (t
 CREATE POLICY "Allow public read access on subjects" ON subjects FOR SELECT USING (true);
 CREATE POLICY "Allow public read access on grade_subjects" ON grade_subjects FOR SELECT USING (true);
 CREATE POLICY "Allow public read access on resources" ON resources FOR SELECT USING (true);
+
+-- Create past_papers table to store scraped resource links
+CREATE TABLE IF NOT EXISTS past_papers (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  title TEXT NOT NULL,
+  year INTEGER,
+  term TEXT,
+  subject_id UUID REFERENCES subjects(id) ON DELETE CASCADE,
+  grade_id UUID REFERENCES grades(id) ON DELETE CASCADE,
+  pdf_url TEXT,
+  memo_url TEXT,
+  source TEXT DEFAULT 'Scraped',
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- RLS Policy for past_papers
+ALTER TABLE past_papers ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Allow public read access on past_papers" ON past_papers FOR SELECT USING (true);
