@@ -28,8 +28,8 @@ const config: Config = {
                 'sunset-gradient': "linear-gradient(135deg, #ff003c, #ff00ff, #bf00ff)",
             },
             boxShadow: {
-                'neon-cyan': "0 0 20px rgba(0, 210, 255, 0.3)",
-                'neon-orange': "0 0 20px rgba(255, 140, 0, 0.3)",
+                'neon-cyan': "0 0 30px rgba(0, 210, 255, 0.4)",
+                'neon-orange': "0 0 30px rgba(255, 140, 0, 0.4)",
             }
         },
     },

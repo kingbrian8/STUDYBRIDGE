@@ -23,16 +23,17 @@
 }
 
 .glass-card {
-    background: var(--bg-glass);
-    backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--bg-glass-border);
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(0, 210, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 210, 255, 0.05);
     border-radius: 1.25rem;
     transition: var(--transition-smooth);
 }
 
 .glass-card:hover {
-    border-color: var(--primary-cyan);
-    box-shadow: 0 10px 40px -10px rgba(0, 210, 255, 0.2);
+    border-color: rgba(0, 210, 255, 0.6);
+    box-shadow: 0 10px 40px rgba(0, 210, 255, 0.25);
     transform: translateY(-4px);
 }
 

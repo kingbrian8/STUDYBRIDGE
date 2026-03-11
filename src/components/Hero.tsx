@@ -6,9 +6,9 @@ export default function Hero() {
         <section className="relative overflow-hidden pt-32 pb-20 lg:pt-48 lg:pb-32">
             {/* Background decoration */}
             <div className="absolute top-0 -z-10 h-full w-full">
-                <div className="absolute top-0 left-1/4 h-96 w-96 rounded-full bg-primary-cyan/20 blur-[120px]" />
-                <div className="absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-primary-orange/10 blur-[120px]" />
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-accent-lime/5 blur-[150px]" />
+                <div className="absolute top-0 left-1/4 h-96 w-96 rounded-full bg-primary-cyan/40 blur-[120px]" />
+                <div className="absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-primary-orange/30 blur-[120px]" />
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-accent-lime/20 blur-[150px]" />
             </div>
 
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
